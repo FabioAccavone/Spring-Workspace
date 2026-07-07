@@ -1,0 +1,49 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "OrdiniRestSecurityApplication",
+            "request": "launch",
+            "mainClass": "com.accenture.OrdiniRestSecurity.OrdiniRestSecurityApplication",
+            "projectName": "OrdiniRestSecurity"
+        },
+        {
+            "type": "java",
+            "name": "UniversitaRestApplication",
+            "request": "launch",
+            "mainClass": "com.accenture.UniversitaRest.UniversitaRestApplication",
+            "projectName": "UniversitaRest"
+        },
+        {
+            "type": "java",
+            "name": "TestWebApiApplication",
+            "request": "launch",
+            "mainClass": "com.accenture.TestWebApi.TestWebApiApplication",
+            "projectName": "TestWebApi"
+        },
+        {
+            "type": "java",
+            "name": "GestioneCinemaApplication",
+            "request": "launch",
+            "mainClass": "com.accenture.GestioneCinema.GestioneCinemaApplication",
+            "projectName": "GestioneCinema"
+        },
+        {
+            "type": "java",
+            "name": "PizzeriaApplication",
+            "request": "launch",
+            "mainClass": "com.accenture.Pizzeria.PizzeriaApplication",
+            "projectName": "Pizzeria"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-PrimoProgettoSpringApplication<PrimoProgettoSpring>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.accenture.PrimoProgettoSpring.PrimoProgettoSpringApplication",
+            "projectName": "PrimoProgettoSpring",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
