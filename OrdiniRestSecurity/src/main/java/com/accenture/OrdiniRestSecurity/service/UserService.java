@@ -2,6 +2,7 @@ package com.accenture.OrdiniRestSecurity.service;
 
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.accenture.OrdiniRestSecurity.dto.UserDTO;
@@ -14,9 +15,12 @@ import com.accenture.OrdiniRestSecurity.repository.UserRepository;
 public class UserService {
     
     private UserRepository userRepo;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepo) {
+    public UserService(UserRepository userRepo,
+                       PasswordEncoder passwordEncoder) {
         this.userRepo = userRepo;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public User save(UserDTO userDTO){
@@ -25,7 +29,7 @@ public class UserService {
         user.setNome(userDTO.getNome());
         user.setCognome(userDTO.getCognome());
         user.setUsername(userDTO.getUsername());
-        user.setPassword(userDTO.getPassword());
+        user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
         user.setRuolo(Ruolo.USERS);
 
         return userRepo.save(user);
@@ -49,7 +53,7 @@ public class UserService {
         userToUpdate.setNome(userDTO.getNome());
         userToUpdate.setCognome(userDTO.getCognome());
         userToUpdate.setUsername(userDTO.getUsername());
-        userToUpdate.setPassword(userDTO.getPassword());
+        userToUpdate.setPassword(passwordEncoder.encode(userDTO.getPassword()));
         
         return userRepo.save(userToUpdate);
     }
