@@ -1,5 +1,6 @@
 package com.accenture.OrdiniRestSecurity.controller;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -11,9 +12,12 @@ import com.accenture.OrdiniRestSecurity.model.User;
 import com.accenture.OrdiniRestSecurity.service.AuthService;
 import com.accenture.OrdiniRestSecurity.service.UserService;
 
+import jakarta.validation.Valid;
+
 
 
 @RestController
+@CrossOrigin
 public class AuthController {
     
     private UserService userService;
@@ -29,8 +33,8 @@ public class AuthController {
         return userService.save(userDTO);
     }
 
-    @GetMapping("/auth/login")
-    public String login(@RequestBody LoginDTO loginDTO){
+    @PostMapping("/auth/login")
+    public String login(@RequestBody @Valid LoginDTO loginDTO){
         return authService.login(loginDTO);
     }
 }
